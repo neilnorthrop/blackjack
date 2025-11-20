@@ -10,5 +10,8 @@ Rails.application.routes.draw do
   # get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker
 
   # Defines the root path route ("/")
-  # root "posts#index"
+  root "home#index"
+  get "/random_name" => "home#random_name", as: :random_name
+
+  resources :games, only: [ :index, :new, :create, :show ]
 end

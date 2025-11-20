@@ -1,0 +1,48 @@
+<h1>Start a New Game</h1>
+
+<p>Please enter your name to begin playing VingtEtUn!</p>
+<p>Click add to add more players.</p>
+
+<%= form_with model: @game, local: true do |form| %>
+  <div id="player-1">
+    <%= form.label :player_name, "Enter your name:" %>
+    <%= form.text_field :player_name %>
+    <button type="button" id="random-name-button">Random Name</button>
+  </div>
+
+  <button type="button" id="add-player-button">Add Another Player</button>
+    <div id="additional-players"></div>
+
+  <div>
+    <%= form.submit "Start Game", create_game_path %>
+  </div>
+<% end %>
+
+<script>
+    document.getElementById("add-player-button").addEventListener("click", function() {
+    const additionalPlayersDiv = document.getElementById("additional-players");
+    const playerCount = additionalPlayersDiv.children.length + 2;
+
+    const newPlayerDiv = document.createElement("div");
+    newPlayerDiv.innerHTML = `
+        <div id="player-${playerCount}">
+        <label for="player_name_${playerCount}">Enter name for Player ${playerCount}:</label>
+        <input type="text" name="player_names[]" id="player_name_${playerCount}">
+        <button type="button" id="random-name-button">Random Name</button>
+        </div>
+    `;
+
+    additionalPlayersDiv.appendChild(newPlayerDiv);
+    });
+
+    document.addEventListener("click", function(event) {
+        if (event.target && event.target.id === "random-name-button") {
+        const inputField = event.target.previousElementSibling;
+        fetch("/random_name")
+            .then(response => response.text())
+            .then(name => {
+            inputField.value = name;
+            });
+        }
+    });
+</script>
