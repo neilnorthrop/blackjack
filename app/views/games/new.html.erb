@@ -1,48 +1,56 @@
 <h1>Start a New Game</h1>
 
-<p>Please enter your name to begin playing VingtEtUn!</p>
-<p>Click add to add more players.</p>
+<p>Enter at least one player. We will deal two cards to each player and one face-down card to the dealer.</p>
 
-<%= form_with model: @game do |form| %>
-  <div id="player-1">
-    <%= form.label :player_name, "Enter your name:" %>
-    <%= form.text_field :player_name %>
-    <button type="button" id="random-name-button">Random Name</button>
+<%= form_with model: @game, url: games_path do |form| %>
+  <div id="player-fields">
+    <div class="player-row" data-player-index="1">
+      <%= form.label :player_name, "Player 1 name" %>
+      <%= form.text_field :player_name, id: "player_name_1" %>
+      <button type="button" class="random-name-btn" data-input-id="player_name_1">Random Name</button>
+    </div>
   </div>
-
-  <button type="button" id="add-player-button">Add Another Player</button>
-    <div id="additional-players"></div>
 
   <div>
-    <%= form.submit "Start Game" %>
+    <button type="button" id="add-player-button">Add Another Player</button>
   </div>
+
+  <%= form.submit "Start Game" %>
 <% end %>
 
 <script>
-    document.getElementById("add-player-button").addEventListener("click", function() {
-    const additionalPlayersDiv = document.getElementById("additional-players");
-    const playerCount = additionalPlayersDiv.children.length + 2;
+  document.addEventListener("DOMContentLoaded", () => {
+    let playerCount = 1;
+    const addPlayerButton = document.getElementById("add-player-button");
+    const playerFields = document.getElementById("player-fields");
 
-    const newPlayerDiv = document.createElement("div");
-    newPlayerDiv.innerHTML = `
-        <div id="player-${playerCount}">
-        <label for="player_name_${playerCount}">Enter name for Player ${playerCount}:</label>
-        <input type="text" name="player_names[]" id="player_name_${playerCount}">
-        <button type="button" id="random-name-button">Random Name</button>
-        </div>
-    `;
+    addPlayerButton.addEventListener("click", () => {
+      playerCount += 1;
+      const wrapper = document.createElement("div");
+      const inputId = `player_name_${playerCount}`;
 
-    additionalPlayersDiv.appendChild(newPlayerDiv);
+      wrapper.classList.add("player-row");
+      wrapper.dataset.playerIndex = playerCount;
+      wrapper.innerHTML = `
+        <label for="${inputId}">Player ${playerCount} name</label>
+        <input type="text" name="player_names[]" id="${inputId}">
+        <button type="button" class="random-name-btn" data-input-id="${inputId}">Random Name</button>
+      `;
+
+      playerFields.appendChild(wrapper);
     });
 
-    document.addEventListener("click", function(event) {
-        if (event.target && event.target.id === "random-name-button") {
-        const inputField = event.target.previousElementSibling;
-        fetch("/random_name")
-            .then(response => response.text())
-            .then(name => {
-            inputField.value = name;
-            });
-        }
+    document.addEventListener("click", (event) => {
+      const randomButton = event.target.closest(".random-name-btn");
+      if (!randomButton) return;
+
+      const inputId = randomButton.dataset.inputId;
+      const input = document.getElementById(inputId);
+      if (!input) return;
+
+      fetch("<%= random_name_path %>")
+        .then((response) => response.text())
+        .then((name) => { input.value = name; });
     });
+  });
 </script>

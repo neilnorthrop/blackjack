@@ -1,4 +1,5 @@
 Rails.application.routes.draw do
+
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
@@ -13,5 +14,14 @@ Rails.application.routes.draw do
   root "home#index"
   get "/random_name" => "home#random_name", as: :random_name
 
-  resources :games
+  resources :games do
+    member do
+      post :hit
+      post :stand
+      post :double
+      post :split
+      post :insurance
+      post :restart
+    end
+  end
 end

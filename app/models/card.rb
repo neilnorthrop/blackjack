@@ -1,37 +1,24 @@
 require_relative "application"
 
 class Card
-  SUITS = %w[Heart Diamond Club Spade].freeze
-  RANKS = {
-    "Ace": "1",
-    "2": "2",
-    "3": "3",
-    "4": "4",
-    "5": "5",
-    "6": "6",
-    "7": "7",
-    "8": "8",
-    "9": "9",
-    "10": "10",
-    "Jack": "11",
-    "Queen": "12",
-    "King": "13"
-}.freeze
+  SUITS = %w[Hearts Diamonds Clubs Spades].freeze
+  RANKS = %w[Ace 2 3 4 5 6 7 8 9 10 Jack Queen King].freeze
 
   attr_reader :suit, :rank
-  attr_accessor :set_ace_value
+  attr_accessor :set_ace_value, :hidden
 
-  def initialize(rank, suit, set_ace_value = nil)
+  def initialize(rank, suit, set_ace_value = nil, hidden: false)
     @rank = rank
     @suit = suit
     @set_ace_value = set_ace_value
+    @hidden = hidden
   end
 
   def card_value
-    case rank
-    when "Ace" then set_ace_value.to_i
+    case card["rank"]
+    when "Ace" then set_ace_value || 11 # Default to 11 if not set
     when "King", "Queen", "Jack" then 10
-    else rank.to_i
+    else card["rank"].to_i
     end
   end
 
@@ -41,6 +28,7 @@ class Card
 
   def manually_set_ace_value(value)
     return nil unless value.is_a?(Integer) && (value == 1 || value == 11)
+
     @set_ace_value = value
   end
 
@@ -50,5 +38,29 @@ class Card
 
   def ace_value_unset?
     ace? && set_ace_value.nil?
+  end
+
+  def ace_value
+    set_ace_value
+  end
+
+  def hidden?
+    !!hidden
+  end
+
+  def hide!
+    self.hidden = true
+  end
+
+  def reveal!
+    self.hidden = false
+  end
+
+  def to_h
+    { "rank" => rank, "suit" => suit, "hidden" => hidden? }
+  end
+
+  def self.from_hash(data)
+    new(data["rank"], data["suit"], data["set_ace_value"], hidden: data["hidden"])
   end
 end

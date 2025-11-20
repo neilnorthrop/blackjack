@@ -9,10 +9,9 @@ class Deck
   end
 
   def default_deck
-    (Array.new(13) { |i| Card.new("#{i+1}", "Spade") } +
-    Array.new(13) { |i| Card.new("#{i+1}", "Heart") } +
-    Array.new(13) { |i| Card.new("#{i+1}", "Diamond") } +
-    Array.new(13) { |i| Card.new("#{i+1}", "Club") }).shuffle
+    Card::SUITS.flat_map do |suit|
+      Card::RANKS.map { |rank| Card.new(rank, suit) }
+    end.shuffle
   end
 
   def draw_card

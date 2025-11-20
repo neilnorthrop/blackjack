@@ -10,12 +10,18 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2025_11_20_040235) do
+ActiveRecord::Schema[8.1].define(version: 2025_11_21_150000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
   create_table "games", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
+    t.integer "active_player_index"
     t.datetime "created_at", null: false
+    t.jsonb "dealer_hand", default: [], null: false
+    t.jsonb "deck", default: [], null: false
+    t.jsonb "players", default: [], null: false
+    t.string "result_summary"
+    t.string "state", default: "player_turn", null: false
     t.datetime "updated_at", null: false
   end
 end

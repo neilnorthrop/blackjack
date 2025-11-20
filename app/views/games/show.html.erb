@@ -1,24 +1,90 @@
 <div class="game-container">
-    <h1>Blackjack</h1>
+  <h1>Blackjack</h1>
 
-    <div class="dealer-area">
-        <h2>Dealer's Hand: <span id="dealer-score">0</span></h2>
-        <div id="dealer-cards" class="cards-container">
-            <!-- Dealer's cards will be dynamically added here -->
-        </div>
-    </div>
+  <% if flash[:notice].present? %>
+    <p class="flash notice"><%= flash[:notice] %></p>
+  <% end %>
+  <% if flash[:alert].present? %>
+    <p class="flash alert"><%= flash[:alert] %></p>
+  <% end %>
 
-    <div class="player-area">
-        <h2>Player's Hand: <span id="player-score">0</span></h2>
-        <div id="player-cards" class="cards-container">
-            <!-- Player's cards will be dynamically added here -->
-        </div>
-        <div class="player-actions">
-            <button id="hit-btn">Hit</button>
-            <button id="stand-btn">Stand</button>
-            <button id="new-game-btn">New Game</button>
-        </div>
-    </div>
+  <p>
+    State: <strong><%= @game.state.humanize %></strong>
+  </p>
+  <p><%= @game.result_summary.to_s %></p>
 
-    <div id="game-message" class="message"></div>
+  <div class="dealer-area">
+    <h2>Dealer</h2>
+    <ul>
+      <% @game.dealer_cards.each do |card| %>
+        <% label = card["hidden"] && @game.player_turn? ? "Hidden card" : "#{card["rank"]} of #{card["suit"]}" %>
+        <li>
+          <% if card["hidden"] && @game.player_turn? %>
+            <span class="hidden-card"><%= label %></span>
+          <% else %>
+            <span><%= label %></span>
+          <% end %>
+        </li>
+      <% end %>
+    </ul>
+    <p>
+      Dealer total:
+      <span><%= @game.player_turn? ? "??" : GameEngine.hand_value(@game.dealer_hand) %></span>
+    </p>
+  </div>
+
+  <div class="player-area">
+    <h2>Players</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Player</th>
+          <th>Hand</th>
+          <th>Value</th>
+          <th>Status</th>
+          <th>Notes</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @game.players.each_with_index do |player, index| %>
+          <% active = @game.player_turn? && @game.active_player_index == index %>
+          <tr class="<%= "active" if active %>">
+            <td><%= player["name"] %></td>
+            <td>
+              <% player["hand"].each do |card| %>
+                <span class="card"><%= "#{card["rank"]} of #{card["suit"]}" %></span>
+              <% end %>
+            </td>
+            <td><%= GameEngine.hand_value(player["hand"]) %></td>
+            <td><%= @game.finished? ? (player["result"] || player["status"]) : player["status"] %></td>
+            <td>
+              <% flags = [] %>
+              <% flags << "Doubled" if player["doubled"] %>
+              <% if player["insured"] %>
+                <% detail = player["insurance_result"].presence ? "insurance: #{player["insurance_result"]}" : "insurance" %>
+                <% flags << detail %>
+              <% end %>
+              <%= flags.join(", ") %>
+            </td>
+            <td><%= active ? "Your turn" : "" %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+
+  <% action_flags = @action_permissions || {} %>
+  <div class="game-actions">
+    <%= button_to "Hit", hit_game_path(@game), method: :post, disabled: !action_flags[:hit] %>
+    <%= button_to "Stand", stand_game_path(@game), method: :post, disabled: !action_flags[:stand] %>
+    <%= button_to "Double", double_game_path(@game), method: :post, disabled: !action_flags[:double] %>
+    <%= button_to "Split", split_game_path(@game), method: :post, disabled: !action_flags[:split] %>
+    <%= button_to "Insurance", insurance_game_path(@game), method: :post, disabled: !action_flags[:insurance] %>
+    <% if @game.finished? %>
+      <%= button_to "Play Again", restart_game_path(@game), method: :post %>
+    <% end %>
+    <%= link_to "Back to Games", games_path %>
+    <%= link_to "Start Another Game", new_game_path %>
+  </div>
 </div>

@@ -1,6 +1,5 @@
 class HomeController < ApplicationController
   def index
-    # render plain: "Welcome to VingtEtUn!"
     render :index
   end
 
