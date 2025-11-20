@@ -1,5 +1,6 @@
 require_relative "card"
 require_relative "deck"
+require_relative "player"
 
 # This file serves as a central point to require all model files.
 # It ensures that all necessary classes are loaded when this file is required.
