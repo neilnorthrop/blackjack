@@ -3,7 +3,7 @@
 <p>Please enter your name to begin playing VingtEtUn!</p>
 <p>Click add to add more players.</p>
 
-<%= form_with model: @game, local: true do |form| %>
+<%= form_with model: @game do |form| %>
   <div id="player-1">
     <%= form.label :player_name, "Enter your name:" %>
     <%= form.text_field :player_name %>
@@ -14,7 +14,7 @@
     <div id="additional-players"></div>
 
   <div>
-    <%= form.submit "Start Game", create_game_path %>
+    <%= form.submit "Start Game" %>
   </div>
 <% end %>
 

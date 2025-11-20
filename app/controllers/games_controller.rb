@@ -12,6 +12,7 @@ class GamesController < ApplicationController
 
   def create
     # Logic to create a new game instance
+    render :show
   end
 
   def show

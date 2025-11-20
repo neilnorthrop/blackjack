@@ -13,5 +13,5 @@ Rails.application.routes.draw do
   root "home#index"
   get "/random_name" => "home#random_name", as: :random_name
 
-  resources :games, only: [ :index, :new, :create, :show ]
+  resources :games
 end
