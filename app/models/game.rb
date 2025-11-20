@@ -35,6 +35,12 @@ class Game < ApplicationRecord
   end
 
   def visible_dealer_cards
-    dealer_cards
+    return dealer_cards unless player_turn?
+
+    dealer_cards.map.with_index do |card, index|
+      next card if index.positive?
+
+      card.merge("hidden" => true)
+    end
   end
 end

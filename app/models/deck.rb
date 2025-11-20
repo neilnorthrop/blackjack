@@ -1,5 +1,3 @@
-require_relative "application"
-
 class Deck
   attr_reader :initial_cards, :drawn_cards
 

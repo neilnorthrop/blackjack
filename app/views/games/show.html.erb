@@ -16,7 +16,7 @@
   <div class="dealer-area">
     <h2>Dealer</h2>
     <ul>
-      <% @game.dealer_cards.each do |card| %>
+      <% @game.visible_dealer_cards.each do |card| %>
         <% label = card["hidden"] && @game.player_turn? ? "Hidden card" : "#{card["rank"]} of #{card["suit"]}" %>
         <li>
           <% if card["hidden"] && @game.player_turn? %>

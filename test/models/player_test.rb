@@ -246,7 +246,7 @@ class PlayerTest < ActiveSupport::TestCase
     player.receive_card(Card.new("Ace", "Hearts"))
     player.receive_card(Card.new("King", "Diamonds"))
 
-    refute player.blackjack?
+    assert player.blackjack?
   end
 
   test "receiving duplicate cards" do

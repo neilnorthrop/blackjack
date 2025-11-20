@@ -1,5 +1,3 @@
-require_relative "application"
-
 class Card
   SUITS = %w[Hearts Diamonds Clubs Spades].freeze
   RANKS = %w[Ace 2 3 4 5 6 7 8 9 10 Jack Queen King].freeze
@@ -15,10 +13,10 @@ class Card
   end
 
   def card_value
-    case card["rank"]
+    case rank
     when "Ace" then set_ace_value || 11 # Default to 11 if not set
     when "King", "Queen", "Jack" then 10
-    else card["rank"].to_i
+    else rank.to_i
     end
   end
 

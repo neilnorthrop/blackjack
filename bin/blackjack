@@ -1,8 +1,0 @@
-#!/usr/bin/env ruby
-require_relative "../app/models/application"
-
-players = []
-players << Player.new("Alice")
-players << Player.new("Bob")
-
-GameLoop.new(players).start

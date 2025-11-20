@@ -35,7 +35,7 @@ class GameEngine
     end
 
     def action_permissions(game)
-      new(game).send(:action_permissions)
+      new(game).action_permissions
     end
 
     def hand_value(cards)
@@ -201,9 +201,8 @@ class GameEngine
     @game
   end
 
-  private
-
-  def action_permissions(player = current_player)
+  def action_permissions
+    player = current_player
     return default_permissions unless actionable_player?(player)
 
     {
@@ -214,6 +213,8 @@ class GameEngine
       insurance: can_insure?(player)
     }
   end
+
+  private
 
   def current_player
     return if @game.active_player_index.nil?

@@ -13,7 +13,7 @@ class CardTest < ActiveSupport::TestCase
 
   test "card value for Ace without set value" do
     ace_card = Card.new("Ace", "Hearts")
-    assert_equal 0, ace_card.card_value
+    assert_equal 11, ace_card.card_value
   end
 
   test "card value for Ace with set value" do

@@ -1,5 +1,3 @@
-require_relative "application"
-
 class Player
   attr_reader :name, :hand
 
@@ -23,7 +21,7 @@ class Player
   end
 
   def hand_value
-    compute_hand_value(@hand)
+    @hand.compact.map(&:card_value).sum
   end
 
   def busted?
@@ -45,20 +43,5 @@ class Player
   def manually_set_ace_value(ace_search_string, value)
     card = @hand.find { |c| c if c.ace? && c.to_s == ace_search_string }
     card.manually_set_ace_value(value) if card
-  end
-
-  private
-
-  def compute_hand_value(cards)
-    values = Array(cards).map { |card| card.card_value }
-    total = values.sum
-    ace_count = Array(cards).count { |card| card.present? && card.ace? }
-
-    while total > 21 && ace_count.positive?
-      total -= 10
-      ace_count -= 1
-    end
-
-    total
   end
 end

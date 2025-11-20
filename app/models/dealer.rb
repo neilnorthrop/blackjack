@@ -1,5 +1,3 @@
-require_relative "application"
-
 class Dealer < Player
   NAME = "Dealer"
 

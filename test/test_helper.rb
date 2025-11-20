@@ -1,6 +1,5 @@
 ENV["RAILS_ENV"] ||= "test"
 require_relative "../config/environment"
-require_relative "../app/models/application"
 require "rails/test_help"
 require "minitest/mock"
 
